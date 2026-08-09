@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Condomínio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== LOGIN ==================== -->
+  <div id="login-screen" class="screen active">
+    <div class="login-box">
+      <h1>Sistema de Condomínio</h1>
+      <p class="subtitle">Área Administrativa / Morador</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label>E-mail ou CPF</label>
+          <input type="text" id="identifier" placeholder="seu@email.com ou 000.000.000-00" required>
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <p class="error" id="login-error"></p>
+      </form>
+      <p class="hint">Teste: <strong>admin@email.com</strong> / senha: <strong>123456</strong></p>
+    </div>
+  </div>
+
+  <!-- ==================== SISTEMA ==================== -->
+  <div id="app-screen" class="screen">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>CondoGestão</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="mostrarPagina('dashboard')">
+          <span>🏠</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="mostrarPagina('condominios')">
+          <span>🏢</span> Condomínios
+        </a>
+        <a href="#" class="nav-item" onclick="mostrarPagina('apartamentos')">
+          <span>🚪</span> Apartamentos
+        </a>
+        <a href="#" class="nav-item" onclick="mostrarPagina('clientes')">
+          <span>👤</span> Clientes / Moradores
+        </a>
+        <a href="#" class="nav-item" onclick="mostrarPagina('pagamentos')">
+          <span>💳</span> Pagamentos
+        </a>
+        <a href="#" class="nav-item" onclick="mostrarPagina('avisos')">
+          <span>📢</span> Avisos
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button onclick="logout()" class="btn-logout">Sair</button>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Header -->
+      <header class="top-header">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">Visão geral do sistema</p>
+        </div>
+        <div class="user-badge">
+          <span id="user-name">Administrador</span>
+        </div>
+      </header>
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <section id="page-dashboard" class="page active">
+        <div class="cards-grid">
+          <div class="stat-card">
+            <h3>Condomínios</h3>
+            <p class="stat-number" id="total-condominios">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Apartamentos</h3>
+            <p class="stat-number" id="total-apartamentos">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Clientes</h3>
+            <p class="stat-number" id="total-clientes">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Boletos Pendentes</h3>
+            <p class="stat-number">1</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONDOMÍNIOS ==================== -->
+      <section id="page-condominios" class="page">
+        <div class="page-header">
+          <h2>Cadastro de Condomínios</h2>
+          <button class="btn btn-primary" onclick="abrirModal('modal-condominio')">+ Novo Condomínio</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Endereço</th>
+                <th>CNPJ</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-condominios">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== APARTAMENTOS ==================== -->
+      <section id="page-apartamentos" class="page">
+        <div class="page-header">
+          <h2>Cadastro de Apartamentos</h2>
+          <button class="btn btn-primary" onclick="abrirModal('modal-apartamento')">+ Novo Apartamento</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Número</th>
+                <th>Bloco</th>
+                <th>Condomínio</th>
+                <th>Andar</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-apartamentos">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== CLIENTES ==================== -->
+      <section id="page-clientes" class="page">
+        <div class="page-header">
+          <h2>Cadastro de Clientes / Moradores</h2>
+          <button class="btn btn-primary" onclick="abrirModal('modal-cliente')">+ Novo Cliente</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>E-mail</th>
+                <th>Tipo</th>
+                <th>Apartamento</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-clientes">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== OUTRAS PÁGINAS (placeholder) ==================== -->
+      <section id="page-pagamentos" class="page">
+        <h2>Pagamentos e Boletos</h2>
+        <p>Em desenvolvimento...</p>
+      </section>
+
+      <section id="page-avisos" class="page">
+        <h2>Mural de Avisos</h2>
+        <p>Em desenvolvimento...</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAIS ==================== -->
+
+  <!-- Modal Condomínio -->
+  <div id="modal-condominio" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Novo Condomínio</h3>
+        <button class="close-modal" onclick="fecharModal('modal-condominio')">×</button>
+      </div>
+      <form id="form-condominio" onsubmit="salvarCondominio(event)">
+        <div class="form-group">
+          <label>Nome do Condomínio *</label>
+          <input type="text" id="cond-nome" required placeholder="Ex: Residencial Jardins">
+        </div>
+        <div class="form-group">
+          <label>Endereço *</label>
+          <input type="text" id="cond-endereco" required placeholder="Rua, número, bairro">
+        </div>
+        <div class="form-group">
+          <label>CNPJ</label>
+          <input type="text" id="cond-cnpj" placeholder="00.000.000/0000-00">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fecharModal('modal-condominio')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Condomínio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Apartamento -->
+  <div id="modal-apartamento" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Novo Apartamento</h3>
+        <button class="close-modal" onclick="fecharModal('modal-apartamento')">×</button>
+      </div>
+      <form id="form-apartamento" onsubmit="salvarApartamento(event)">
+        <div class="form-group">
+          <label>Condomínio *</label>
+          <select id="apt-condominio" required>
+            <option value="">Selecione o condomínio</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Número do Apartamento *</label>
+          <input type="text" id="apt-numero" required placeholder="Ex: 101, 202A">
+        </div>
+        <div class="form-group">
+          <label>Bloco *</label>
+          <input type="text" id="apt-bloco" required placeholder="Ex: Bloco A">
+        </div>
+        <div class="form-group">
+          <label>Andar</label>
+          <input type="number" id="apt-andar" placeholder="Ex: 1">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fecharModal('modal-apartamento')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Apartamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cliente -->
+  <div id="modal-cliente" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Novo Cliente / Morador</h3>
+        <button class="close-modal" onclick="fecharModal('modal-cliente')">×</button>
+      </div>
+      <form id="form-cliente" onsubmit="salvarCliente(event)">
+        <div class="form-group">
+          <label>Nome Completo *</label>
+          <input type="text" id="cli-nome" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CPF *</label>
+            <input type="text" id="cli-cpf" required placeholder="000.000.000-00">
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" id="cli-telefone" placeholder="(00) 00000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-mail *</label>
+          <input type="email" id="cli-email" required>
+        </div>
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select id="cli-tipo" required>
+            <option value="INQUILINO">Inquilino</option>
+            <option value="PROPRIETARIO">Proprietário</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Apartamento *</label>
+          <select id="cli-apartamento" required>
+            <option value="">Selecione o apartamento</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="fecharModal('modal-cliente')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
